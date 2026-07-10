@@ -1,0 +1,41 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	routing_agent(routing_agent)
+	retrieval_agent(retrieval_agent)
+	image_analysis(image_analysis)
+	evidence_validation(evidence_validation)
+	query_reformulation(query_reformulation)
+	extraction_agent(extraction_agent)
+	confidence_check(confidence_check)
+	response_agent(response_agent)
+	grounding_check(grounding_check)
+	human_review(human_review)
+	human_escalation(human_escalation)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> routing_agent;
+	confidence_check -. &nbsp;low&nbsp; .-> human_review;
+	confidence_check -. &nbsp;high&nbsp; .-> response_agent;
+	evidence_validation -. &nbsp;sufficient&nbsp; .-> extraction_agent;
+	evidence_validation -. &nbsp;insufficient&nbsp; .-> query_reformulation;
+	extraction_agent --> confidence_check;
+	human_review -. &nbsp;approve_as_is&nbsp; .-> __end__;
+	human_review -. &nbsp;escalate&nbsp; .-> human_escalation;
+	human_review -. &nbsp;retry&nbsp; .-> query_reformulation;
+	image_analysis --> evidence_validation;
+	query_reformulation -. &nbsp;escalate&nbsp; .-> human_escalation;
+	query_reformulation -. &nbsp;retry&nbsp; .-> retrieval_agent;
+	response_agent --> grounding_check;
+	retrieval_agent --> evidence_validation;
+	routing_agent -. &nbsp;unknown&nbsp; .-> human_escalation;
+	routing_agent -. &nbsp;image&nbsp; .-> image_analysis;
+	routing_agent -. &nbsp;text&nbsp; .-> retrieval_agent;
+	grounding_check --> __end__;
+	human_escalation --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
