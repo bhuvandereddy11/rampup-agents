@@ -1,0 +1,8 @@
+langgraph
+groq
+python-dotenv
+pdfplumber
+pypdfium2
+python-docx
+pillow
+pytesseract
